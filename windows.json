@@ -1,0 +1,8 @@
+{
+  "commit": "edb7a66c7e714b7a65e23014fc2ad4ac075c1bbc",
+  "tag": "linux-20-1",
+  "digest": "sha256:bc01b8c3bf70e80ced7b49446a0ead0ad861f82e0ff5001705e78fd272864e3e",
+  "version": "0.16.0-alpha.18",
+  "codename": "The Long Road",
+  "payload": "2239142ac35eb99188bdcbfc3e1f06e6ebc103e6"
+}
