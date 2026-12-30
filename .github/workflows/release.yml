@@ -1,10 +1,10 @@
-name: Publish Linux download
+name: Publish launchers
 on:
   push:
     branches: ['incoming/**']
 permissions:
   contents: write
-concurrency: public-linux
+concurrency: public-playtest
 jobs:
   release:
     if: github.event.deleted == false
@@ -13,20 +13,48 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - name: Publish verified files together
+      - name: Verify both builds and publish the update channel
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           sha=$(unzip -p Help-Us-Linux.zip commit.txt)
           [[ $sha =~ ^[a-f0-9]{40}$ ]]
-          unzip -t Help-Us-Linux.zip
+          test -s Help-Us-Launcher
+          test -s Help-Us-Launcher.exe
+          for os in Linux Windows; do
+            unzip -t "Help-Us-$os.zip"
+            test "$(unzip -p "Help-Us-$os.zip" commit.txt)" = "$sha"
+          done
+          header=$(unzip -p Help-Us-Linux.zip PLAYTEST.txt | sed -n '1p')
+          version=$(awk '{print $4}' <<< "$header")
+          [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+([-+][a-zA-Z0-9.-]+)?$ ]]
+          codename="The Long Road"
+          [[ $header == *"${codename^^}" ]]
           tag="linux-$GITHUB_RUN_NUMBER-$GITHUB_RUN_ATTEMPT"
-          hash=$(sha256sum Help-Us-Linux.zip | cut -d ' ' -f1)
-          jq -n --arg commit "$sha" --arg tag "$tag" --arg digest "sha256:$hash" \
-            '{commit:$commit,tag:$tag,digest:$digest}' > linux.json
-          sha256sum Help-Us-Launcher Help-Us-Linux.zip > SHA256SUMS
-          gh release create "$tag" Help-Us-Launcher Help-Us-Linux.zip linux.json SHA256SUMS \
-            --target main --latest --title "Help Us • Linux ${sha:0:8}" \
-            --notes 'Download Help-Us-Launcher for automatic updates or Help-Us-Linux.zip for a standalone copy. See the repository homepage for Steam Deck setup.'
+          gh auth setup-git
+          git config user.name 'Help Us'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          parent=()
+          if git ls-remote --heads origin refs/heads/channel | grep -q channel; then
+            git fetch --depth=1 origin refs/heads/channel
+            parent=(-p "$(git rev-parse FETCH_HEAD)")
+          fi
+          # Publish an immutable payload and its manifests in one fast-forward.
+          # Do not put archives, receipts or game files in launcher releases.
+          git read-tree --empty
+          git add -f -- Help-Us-Linux.zip Help-Us-Windows.zip
+          payload=$(git commit-tree "$(git write-tree)" "${parent[@]}" -m "Game $version ${sha:0:8}")
+          for os in Linux Windows; do
+            hash=$(sha256sum "Help-Us-$os.zip" | cut -d ' ' -f1)
+            jq -n --arg commit "$sha" --arg tag "$tag" --arg digest "sha256:$hash" \
+              --arg version "$version" --arg codename "$codename" --arg payload "$payload" \
+              '{commit:$commit,tag:$tag,digest:$digest,version:$version,codename:$codename,payload:$payload}' > "${os,,}.json"
+          done
+          git add -f -- linux.json windows.json
+          channel=$(git commit-tree "$(git write-tree)" -p "$payload" -m "Point launchers at $version")
+          git push origin "$channel:refs/heads/channel"
+          gh release create "$tag" Help-Us-Launcher Help-Us-Launcher.exe \
+            --target main --latest --title "Help Us $version • $codename" \
+            --notes-file README.md
           gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$GITHUB_REF_NAME"
