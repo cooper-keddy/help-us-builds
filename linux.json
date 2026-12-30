@@ -1,8 +1,0 @@
-{
-  "commit": "283ec26cafbc7fe40a64c4430598df66bfd2308e",
-  "tag": "linux-7-1",
-  "digest": "sha256:18f3c3d2fa392f3b6e1d46aec7430466ed710e7a5d1cb39c8584c8d19d1fd549",
-  "version": "0.16.0-alpha.4",
-  "codename": "The Long Road",
-  "payload": "636203c32545776237634c32a15aa22d14178c95"
-}
