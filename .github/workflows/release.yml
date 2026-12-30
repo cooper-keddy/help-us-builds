@@ -1,0 +1,32 @@
+name: Publish Linux download
+on:
+  push:
+    branches: ['incoming/**']
+permissions:
+  contents: write
+concurrency: public-linux
+jobs:
+  release:
+    if: github.event.deleted == false
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Publish verified files together
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sha=$(unzip -p Help-Us-Linux.zip commit.txt)
+          [[ $sha =~ ^[a-f0-9]{40}$ ]]
+          unzip -t Help-Us-Linux.zip
+          tag="linux-$GITHUB_RUN_NUMBER-$GITHUB_RUN_ATTEMPT"
+          hash=$(sha256sum Help-Us-Linux.zip | cut -d ' ' -f1)
+          jq -n --arg commit "$sha" --arg tag "$tag" --arg digest "sha256:$hash" \
+            '{commit:$commit,tag:$tag,digest:$digest}' > linux.json
+          sha256sum Help-Us-Launcher Help-Us-Linux.zip > SHA256SUMS
+          gh release create "$tag" Help-Us-Launcher Help-Us-Linux.zip linux.json SHA256SUMS \
+            --target main --latest --title "Help Us • Linux ${sha:0:8}" \
+            --notes 'Download Help-Us-Launcher for automatic updates or Help-Us-Linux.zip for a standalone copy. See the repository homepage for Steam Deck setup.'
+          gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$GITHUB_REF_NAME"
