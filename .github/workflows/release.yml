@@ -27,9 +27,10 @@ jobs:
             test "$(unzip -p "Help-Us-$os.zip" commit.txt)" = "$sha"
           done
           header=$(unzip -p Help-Us-Linux.zip PLAYTEST.txt | sed -n '1p')
-          version=$(awk '{print $4}' <<< "$header")
+          version=${header#"Help Us "}
           [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+([-+][a-zA-Z0-9.-]+)?$ ]]
-          [[ $header == "HELP US   /   $version" ]]
+          [[ $header == "Help Us $version" ]]
+          test "$(unzip -p Help-Us-Windows.zip PLAYTEST.txt | sed -n '1p')" = "$header"
           tag="linux-$GITHUB_RUN_NUMBER-$GITHUB_RUN_ATTEMPT"
           gh auth setup-git
           git config user.name 'Help Us'
