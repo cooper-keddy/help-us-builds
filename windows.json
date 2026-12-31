@@ -1,8 +1,0 @@
-{
-  "commit": "3aba07eb6e725167205ab3bf50d56bca9e5d326d",
-  "tag": "linux-30-1",
-  "digest": "sha256:7481c674abd6cd73932cd73ac4ed5c7476b634e492cf4c7af8b1d26324aaa298",
-  "version": "0.16.0-alpha.27",
-  "codename": "0.16.0-alpha.27",
-  "payload": "562591c8007946787ecd3c9c11f7bb8f22a176f9"
-}
