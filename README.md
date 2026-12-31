@@ -17,6 +17,6 @@ chmod +x ~/Downloads/Help-Us-Launcher
 ~/Downloads/Help-Us-Launcher --install
 ```
 
-The launcher checks for game updates on startup. For the updated launcher design, download the launcher itself once. It runs on Linux with glibc 2.35 or newer or on Windows. Game updates require no GitHub token. Local play works offline once installed.
+The launcher checks the game and launcher on startup. If your launcher predates 0.4.0, download it once here. From 0.4.0 onward, the launcher verifies new versions and reopens automatically. Keep using your original shortcut. It runs on Linux with glibc 2.35 or newer or on Windows. Game updates require no GitHub token. Local play works offline once installed.
 
 **Options** lets the host download, select or remove a local writer for character introductions and journal entries. Phones only need a browser. GitHub’s automatic source archives contain the download repository.

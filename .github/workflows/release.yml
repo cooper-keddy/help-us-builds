@@ -31,6 +31,8 @@ jobs:
           [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+([-+][a-zA-Z0-9.-]+)?$ ]]
           [[ $header == "Help Us $version" ]]
           test "$(unzip -p Help-Us-Windows.zip PLAYTEST.txt | sed -n '1p')" = "$header"
+          launcher_version=$(cat launcher-version.txt)
+          [[ $launcher_version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
           tag="linux-$GITHUB_RUN_NUMBER-$GITHUB_RUN_ATTEMPT"
           gh auth setup-git
           git config user.name 'Help Us'
@@ -49,14 +51,19 @@ jobs:
           # Mirror the version there to keep existing installations updating.
           for os in Linux Windows; do
             hash=$(sha256sum "Help-Us-$os.zip" | cut -d ' ' -f1)
-            jq -n --arg commit "$sha" --arg tag "$tag" --arg digest "sha256:$hash" \
+            launcher=Help-Us-Launcher
+            if [[ $os == Windows ]]; then launcher+=.exe; fi
+            launcher_hash=$(sha256sum "$launcher" | cut -d ' ' -f1)
+            jq -n --arg launcher_version "$launcher_version" --arg launcher_hash "sha256:$launcher_hash" \
+              --arg commit "$sha" --arg tag "$tag" --arg digest "sha256:$hash" \
               --arg version "$version" --arg payload "$payload" \
-              '{commit:$commit,tag:$tag,digest:$digest,version:$version,codename:$version,payload:$payload}' > "${os,,}.json"
+              '{commit:$commit,tag:$tag,digest:$digest,version:$version,codename:$version,payload:$payload,launcher:{version:$launcher_version,digest:$launcher_hash}}' > "${os,,}.json"
           done
           git add -f -- linux.json windows.json
           channel=$(git commit-tree "$(git write-tree)" -p "$payload" -m "Point launchers at $version")
-          git push origin "$channel:refs/heads/channel"
           gh release create "$tag" Help-Us-Launcher Help-Us-Launcher.exe \
             --target main --latest --title "Help Us $version" \
             --notes-file README.md
+          # Publish the channel only after both version-pinned launcher assets are available.
+          git push origin "$channel:refs/heads/channel"
           gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$GITHUB_REF_NAME"
