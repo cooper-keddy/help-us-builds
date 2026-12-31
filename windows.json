@@ -1,0 +1,12 @@
+{
+  "commit": "2e762008be3ebe03c0dea761d8e2ca5084835056",
+  "tag": "linux-31-1",
+  "digest": "sha256:ed1396018b2988c0c169350aca3ad97031d93bbfc47e7be013a3e3229c59820d",
+  "version": "0.16.0-alpha.28",
+  "codename": "0.16.0-alpha.28",
+  "payload": "0898e616445ed1a0946f7a48608a104b8093f377",
+  "launcher": {
+    "version": "0.4.0",
+    "digest": "sha256:a513ad7473561f4c2b132abc3e2b1472acf5f596f2eb98eaa72d98412429b8bd"
+  }
+}
