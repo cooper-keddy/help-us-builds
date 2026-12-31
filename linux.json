@@ -1,0 +1,12 @@
+{
+  "commit": "18fbff13f981bd81dc17f466e19ea2272477e9b9",
+  "tag": "linux-41-1",
+  "digest": "sha256:256b15eaa9ab5dbdb37e642fd4b0eba1c3c13744ddd9faa92fabc8ddf7a63ad3",
+  "version": "alpha.2026.12.30.7",
+  "codename": "alpha.2026.12.30.7",
+  "payload": "4cb3c4d801bb0521bf52459c34b6578b72ca6b62",
+  "launcher": {
+    "version": "0.5.1",
+    "digest": "sha256:e1f903187494a97731e4e7eaf6d33dc14ba0c7803ae90946f623b93d9b104cda"
+  }
+}
