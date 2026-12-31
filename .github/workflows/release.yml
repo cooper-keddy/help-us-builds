@@ -29,8 +29,7 @@ jobs:
           header=$(unzip -p Help-Us-Linux.zip PLAYTEST.txt | sed -n '1p')
           version=$(awk '{print $4}' <<< "$header")
           [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+([-+][a-zA-Z0-9.-]+)?$ ]]
-          codename="The Long Road"
-          [[ $header == *"${codename^^}" ]]
+          [[ $header == "HELP US   /   $version" ]]
           tag="linux-$GITHUB_RUN_NUMBER-$GITHUB_RUN_ATTEMPT"
           gh auth setup-git
           git config user.name 'Help Us'
@@ -45,16 +44,18 @@ jobs:
           git read-tree --empty
           git add -f -- Help-Us-Linux.zip Help-Us-Windows.zip
           payload=$(git commit-tree "$(git write-tree)" "${parent[@]}" -m "Game $version ${sha:0:8}")
+          # Pre-0.3.1 launchers require a second nonempty display field.
+          # Mirror the version there to keep existing installations updating.
           for os in Linux Windows; do
             hash=$(sha256sum "Help-Us-$os.zip" | cut -d ' ' -f1)
             jq -n --arg commit "$sha" --arg tag "$tag" --arg digest "sha256:$hash" \
-              --arg version "$version" --arg codename "$codename" --arg payload "$payload" \
-              '{commit:$commit,tag:$tag,digest:$digest,version:$version,codename:$codename,payload:$payload}' > "${os,,}.json"
+              --arg version "$version" --arg payload "$payload" \
+              '{commit:$commit,tag:$tag,digest:$digest,version:$version,codename:$version,payload:$payload}' > "${os,,}.json"
           done
           git add -f -- linux.json windows.json
           channel=$(git commit-tree "$(git write-tree)" -p "$payload" -m "Point launchers at $version")
           git push origin "$channel:refs/heads/channel"
           gh release create "$tag" Help-Us-Launcher Help-Us-Launcher.exe \
-            --target main --latest --title "Help Us $version • $codename" \
+            --target main --latest --title "Help Us $version" \
             --notes-file README.md
           gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$GITHUB_REF_NAME"

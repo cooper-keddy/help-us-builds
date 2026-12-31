@@ -1,3 +1,5 @@
+<img src="https://raw.githubusercontent.com/cooper-keddy/help-us-builds/main/main-logo.png" alt="Help Us" width="420">
+
 ### [Download the latest launcher](https://github.com/cooper-keddy/help-us-builds/releases/latest)
 
 | Windows | Linux and Steam Deck |
