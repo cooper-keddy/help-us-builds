@@ -1,0 +1,8 @@
+{
+  "commit": "67b5d2234bac6c4d27c5aba7e424343d27920c5e",
+  "tag": "linux-28-1",
+  "digest": "sha256:be99d76af21bd3321820b87c4adababe378ff5d9e777fa573cce2c24cc792c20",
+  "version": "0.16.0-alpha.26",
+  "codename": "0.16.0-alpha.26",
+  "payload": "2ac98589a2280817677b71ec29c542dd3c32258f"
+}
