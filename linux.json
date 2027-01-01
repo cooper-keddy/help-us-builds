@@ -1,0 +1,12 @@
+{
+  "commit": "98b2923ad99eca4d396e4f14b2198b2ce22890f0",
+  "tag": "linux-45-1",
+  "digest": "sha256:543fa2f169e6bdc927976d3d63bbd68d00ba528c428e5e7db2db79e71911a140",
+  "version": "alpha.2027.01.01.2",
+  "codename": "alpha.2027.01.01.2",
+  "payload": "6ce4cc884cd181b49ce37dd3332525ebf311aa30",
+  "launcher": {
+    "version": "0.5.1",
+    "digest": "sha256:e1f903187494a97731e4e7eaf6d33dc14ba0c7803ae90946f623b93d9b104cda"
+  }
+}
