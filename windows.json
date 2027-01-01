@@ -1,0 +1,12 @@
+{
+  "commit": "13e8368485f3b2dfd56ca59882a12e3a761317e2",
+  "tag": "linux-48-1",
+  "digest": "sha256:451bc48979310f4b0cb2e441bb9c556e32f1c90049b7fdd80fa7b4092103de83",
+  "version": "alpha.2027.01.01.6",
+  "codename": "alpha.2027.01.01.6",
+  "payload": "1124d53699a29a3d5409ecce699e5a5d6ca5180e",
+  "launcher": {
+    "version": "0.5.1",
+    "digest": "sha256:07d56f1222049520b73ec4d3d5fa3f0c20b03b4c193d1fa49355b0dbce54326a"
+  }
+}
