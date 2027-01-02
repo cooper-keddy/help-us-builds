@@ -1,0 +1,12 @@
+{
+  "commit": "81e275a8604c8f8cd9ceb4338112b30aeeea8ef0",
+  "tag": "linux-52-1",
+  "digest": "sha256:e8611c5889f93d0e78e20548dc3173841e904d7ba223c45f829611b0c6368ac4",
+  "version": "alpha.2027.01.02.2",
+  "codename": "alpha.2027.01.02.2",
+  "payload": "d37e940fffda48d3d1424ace9aa4620031d4891b",
+  "launcher": {
+    "version": "0.5.1",
+    "digest": "sha256:be12f7870bfe1a08c5c88f6f44a263ffacae1828db606df33d938dd75e93440f"
+  }
+}
