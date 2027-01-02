@@ -1,0 +1,12 @@
+{
+  "commit": "3ffa4455150652247dc93e115772b08b32916743",
+  "tag": "linux-50-1",
+  "digest": "sha256:c9e767e0d64cfae0fbd9d77ac99b3f2f044c88d3cbb73cdeeb4ac8c9e60c9c87",
+  "version": "alpha.2027.01.01.8",
+  "codename": "alpha.2027.01.01.8",
+  "payload": "3f5d0d11750b8f4dffc767c606daa448873bafd9",
+  "launcher": {
+    "version": "0.5.1",
+    "digest": "sha256:3d304750992fb60811533de93f01fa1997f10bb3c2757fb69750ee00c7b1d5c2"
+  }
+}
